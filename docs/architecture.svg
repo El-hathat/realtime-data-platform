@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">Real-Time Data Platform architecture</title>
+  <desc id="desc">Python event producer sends video activity events to Apache Kafka. A Python consumer reads the events and stores them in PostgreSQL. Docker Compose runs the local pipeline. A separate Kind and Kubernetes learning environment is shown below.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#eef2ff"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#0f172a" flood-opacity=".12"/></filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#475569"/></marker>
+    <style>
+      .h{font:700 28px Arial,sans-serif;fill:#0f172a}.sub{font:400 15px Arial,sans-serif;fill:#475569}
+      .box{fill:#fff;stroke:#cbd5e1;stroke-width:2;rx:18;filter:url(#shadow)}
+      .name{font:700 20px Arial,sans-serif;fill:#0f172a}.detail{font:400 14px Arial,sans-serif;fill:#475569}
+      .tag{font:700 12px Arial,sans-serif;fill:#334155;letter-spacing:1px}.line{stroke:#475569;stroke-width:3;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="650" fill="url(#bg)"/>
+  <text x="600" y="55" text-anchor="middle" class="h">Real-Time Data Platform</text>
+  <text x="600" y="82" text-anchor="middle" class="sub">Video-streaming activity event pipeline</text>
+  <rect x="55" y="120" width="1090" height="365" rx="25" fill="#e2e8f0" fill-opacity=".45" stroke="#94a3b8" stroke-dasharray="8 7" stroke-width="2"/>
+  <text x="85" y="151" class="tag">DOCKER COMPOSE · LOCAL APPLICATION PIPELINE</text>
+
+  <rect class="box" x="95" y="215" width="215" height="170"/>
+  <circle cx="202" cy="255" r="24" fill="#dbeafe"/><text x="202" y="263" text-anchor="middle" font-family="Arial" font-size="22" fill="#1d4ed8">Py</text>
+  <text x="202" y="305" text-anchor="middle" class="name">Python Producer</text>
+  <text x="202" y="332" text-anchor="middle" class="detail">Generates user events</text>
+  <text x="202" y="354" text-anchor="middle" class="detail">video_started · liked · etc.</text>
+
+  <path class="line" d="M310 300 H420"/>
+  <text x="365" y="280" text-anchor="middle" class="detail">JSON events</text>
+
+  <rect class="box" x="425" y="215" width="215" height="170"/>
+  <circle cx="532" cy="255" r="24" fill="#fef3c7"/><text x="532" y="263" text-anchor="middle" font-family="Arial" font-size="22" fill="#b45309">K</text>
+  <text x="532" y="305" text-anchor="middle" class="name">Apache Kafka</text>
+  <text x="532" y="332" text-anchor="middle" class="detail">Topic: video-events</text>
+  <text x="532" y="354" text-anchor="middle" class="detail">Event streaming / buffering</text>
+
+  <path class="line" d="M640 300 H750"/>
+  <text x="695" y="280" text-anchor="middle" class="detail">Consumes events</text>
+
+  <rect class="box" x="755" y="215" width="175" height="170"/>
+  <circle cx="842" cy="255" r="24" fill="#dcfce7"/><text x="842" y="263" text-anchor="middle" font-family="Arial" font-size="22" fill="#15803d">Py</text>
+  <text x="842" y="305" text-anchor="middle" class="name">Python Consumer</text>
+  <text x="842" y="332" text-anchor="middle" class="detail">Reads and processes</text>
+  <text x="842" y="354" text-anchor="middle" class="detail">Kafka messages</text>
+
+  <path class="line" d="M930 300 H985"/>
+  <rect class="box" x="990" y="215" width="130" height="170"/>
+  <ellipse cx="1055" cy="250" rx="31" ry="12" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
+  <path d="M1024 250 V280 C1024 296 1086 296 1086 280 V250" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <ellipse cx="1055" cy="280" rx="31" ry="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="1055" y="325" text-anchor="middle" class="name">PostgreSQL</text>
+  <text x="1055" y="350" text-anchor="middle" class="detail">video_events</text>
+
+  <rect x="95" y="410" width="1025" height="48" rx="12" fill="#fff" stroke="#cbd5e1"/>
+  <text x="607" y="440" text-anchor="middle" class="detail">Docker Compose orchestrates the local containers, network, and persistent volumes.</text>
+
+  <rect x="55" y="520" width="1090" height="95" rx="20" fill="#ede9fe" stroke="#a78bfa" stroke-width="2"/>
+  <text x="85" y="550" class="tag">KUBERNETES LEARNING ENVIRONMENT · CURRENT INTRODUCTORY MANIFESTS</text>
+  <text x="600" y="585" text-anchor="middle" class="name">Kind cluster + kubectl · Namespace · Test Pod · Nginx Deployment</text>
+  <text x="600" y="605" text-anchor="middle" class="detail">The current k8s/ folder is a learning environment; it does not yet deploy the full data pipeline.</text>
+</svg>
